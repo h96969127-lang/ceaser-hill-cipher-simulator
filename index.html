@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caesar + Hill Cipher Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div>
+          <h1 class="title">Cipher Simulator</h1>
+          <p class="subtitle">Caesar Cipher + Hill Cipher (mod 26)</p>
+        </div>
+        <div class="header__meta" aria-label="Controls">
+          <div class="field field--inline">
+            <label class="sr-only" for="theme-select">Theme</label>
+            <select id="theme-select" class="select select--pill" aria-label="Theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="row" id="auth-actions" aria-label="Account"></div>
+        </div>
+        <div class="header__byline" aria-label="Presented by">
+          <div class="byline__label">Presented by</div>
+          <div class="byline__names">
+            <div class="byline__name">Harsh Kumar(2302542)</div>
+            <div class="byline__name">Nancy Verma(2302616)</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="tabs" role="tablist" aria-label="Cipher selection">
+          <button
+            class="tab is-active"
+            id="tab-caesar"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-caesar"
+            data-tab="caesar"
+            type="button"
+          >
+            Caesar Cipher
+          </button>
+          <button
+            class="tab"
+            id="tab-hill"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-hill"
+            data-tab="hill"
+            type="button"
+          >
+            Hill Cipher
+          </button>
+        </div>
+
+        <div class="panels">
+          <section
+            class="panel is-active"
+            id="panel-caesar"
+            role="tabpanel"
+            aria-labelledby="tab-caesar"
+          >
+            <div class="grid">
+              <div class="field">
+                <label for="caesar-mode">Mode</label>
+                <select id="caesar-mode">
+                  <option value="encrypt">Encrypt</option>
+                  <option value="decrypt">Decrypt</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="caesar-shift">Shift (0–25)</label>
+                <div class="row">
+                  <input id="caesar-shift" type="number" min="0" max="25" value="3" />
+                  <button class="btn btn--ghost" id="caesar-swap" type="button" title="Swap input/output">
+                    Swap
+                  </button>
+                </div>
+              </div>
+              <div class="field field--wide">
+                <label for="caesar-input">Input text</label>
+                <textarea id="caesar-input" rows="7" placeholder="Type plaintext or ciphertext..."></textarea>
+                <div class="help">
+                  Preserves punctuation/spaces and letter casing.
+                </div>
+              </div>
+              <div class="field field--wide">
+                <label for="caesar-output">Output</label>
+                <textarea id="caesar-output" rows="7" readonly placeholder="Result appears here..."></textarea>
+                <details class="calc" id="caesar-calc">
+                  <summary>Show calculation</summary>
+                  <pre id="caesar-calc-body" class="calc__body" aria-label="Caesar calculation"></pre>
+                </details>
+                <div class="row row--space">
+                  <button class="btn" id="caesar-run" type="button">Run</button>
+                  <div class="row">
+                    <button class="btn btn--ghost" id="caesar-copy" type="button">Copy</button>
+                    <button class="btn btn--ghost" id="caesar-clear" type="button">Clear</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section
+            class="panel"
+            id="panel-hill"
+            role="tabpanel"
+            aria-labelledby="tab-hill"
+          >
+            <div class="grid">
+              <div class="field">
+                <label for="hill-mode">Mode</label>
+                <select id="hill-mode">
+                  <option value="encrypt">Encrypt</option>
+                  <option value="decrypt">Decrypt</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="hill-size">Key size</label>
+                <select id="hill-size">
+                  <option value="2">2×2</option>
+                  <option value="3">3×3</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Key matrix (mod 26)</label>
+                <div id="hill-matrix" class="matrix" aria-label="Hill key matrix inputs"></div>
+                <div class="help">
+                  Use integers. Key must be invertible mod 26 for decryption.
+                </div>
+              </div>
+              <div class="field">
+                <label for="hill-padding">Padding letter</label>
+                <input id="hill-padding" maxlength="1" value="X" />
+                <div class="help">Used to fill the last block when needed.</div>
+              </div>
+
+              <div class="field field--wide">
+                <label for="hill-input">Input text</label>
+                <textarea id="hill-input" rows="7" placeholder="Type plaintext or ciphertext..."></textarea>
+                <div class="help">
+                  Hill cipher operates on A–Z only. Non-letters are removed; output is uppercase.
+                </div>
+              </div>
+              <div class="field field--wide">
+                <label for="hill-output">Output</label>
+                <textarea id="hill-output" rows="7" readonly placeholder="Result appears here..."></textarea>
+                <details class="calc" id="hill-calc">
+                  <summary>Show calculation</summary>
+                  <pre id="hill-calc-body" class="calc__body" aria-label="Hill calculation"></pre>
+                </details>
+                <div class="row row--space">
+                  <button class="btn" id="hill-run" type="button">Run</button>
+                  <div class="row">
+                    <button class="btn btn--ghost" id="hill-copy" type="button">Copy</button>
+                    <button class="btn btn--ghost" id="hill-clear" type="button">Clear</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="footer">
+        <div class="muted">
+          Educational simulator. Hill cipher uses arithmetic mod 26 with A=0…Z=25.
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in • Cipher Simulator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <div>
+          <h1 class="title">Cipher Simulator</h1>
+          <p class="subtitle">Log in to continue</p>
+        </div>
+        <div class="header__meta" aria-label="Controls">
+          <a class="btn btn--ghost" href="index.html">Back</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="panels">
+          <section class="panel is-active">
+            <div class="grid">
+              <div class="field field--wide">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+
+              <div class="field field--wide">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="••••••••" />
+                <div class="help">Minimum 6 characters.</div>
+              </div>
+
+              <div class="field field--wide">
+                <div class="row row--space">
+                  <button class="btn" id="login-submit" type="button">Log in</button>
+                  <a class="btn btn--ghost" href="signup.html">Create account</a>
+                </div>
+                <div id="login-status" class="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (id) => document.getElementById(id);
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get("next") || "index.html";
+
+        const statusEl = $("login-status");
+        function setStatus(msg, kind) {
+          statusEl.textContent = msg || "";
+          statusEl.classList.remove("is-ok", "is-error");
+          if (msg) statusEl.classList.add(kind === "error" ? "is-error" : "is-ok");
+        }
+
+        const existing = window.Auth?.getCurrentUser?.();
+        if (existing) {
+          setStatus("You are already logged in. Redirecting…", "ok");
+          window.location.href = next;
+        }
+
+        function submit() {
+          const email = $("login-email").value;
+          const password = $("login-password").value;
+          setStatus("");
+          const res = window.Auth.login({ email, password });
+          if (!res.ok) return setStatus(res.error || "Login failed.", "error");
+          setStatus("Logged in. Redirecting…", "ok");
+          window.location.href = next;
+        }
+
+        $("login-submit").addEventListener("click", submit);
+        $("login-password").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") submit();
+        });
+      })();
+    </script>
+  </body>
+</html>
